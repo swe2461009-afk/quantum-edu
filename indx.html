@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumEdu — 6–12 Ангийн Математик & Физик</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Навигаци -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo-area">
+        <span class="logo-badge">∑Φ</span>
+        <span id="site-title" class="site-name">QuantumEdu</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#courses">Хичээлүүд</a>
+        <a href="#tools">Тооцоолуур</a>
+        <a href="#register">Бүртгүүлэх</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="edit-btn" class="btn btn-outline">✏️ Нүүр засах</button>
+        <button id="review-btn" class="btn btn-primary">🎓 Шалгуулах горим</button>
+        <button id="theme-btn" class="btn btn-icon" title="Өнгө солих">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Нүүр хэсэг (Hero) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="tag">6–12 АНГИ • МАТЕМАТИК & ФИЗИК</span>
+        <h1 id="hero-heading">Шинжлэх ухааныг ойлгомжтой, интерактив аргаар сурцгаая</h1>
+        <p id="hero-desc">
+          Дунд болон ахлах ангийн сурагчдад зориулсан видео хичээл, томьёоны сан, бодит цагийн тооцоолуур болон ЭЕШ-д бэлтгэх цогц платформ.
+        </p>
+        <div class="hero-stats">
+          <div><strong>14+</strong><span>Сэдэвчилсэн хичээл</span></div>
+          <div><strong>6–12</strong><span>Ангийн хөтөлбөр</span></div>
+          <div><strong>100%</strong><span>Интерактив тест</span></div>
+        </div>
+        <div class="hero-buttons">
+          <a href="#courses" class="btn btn-primary">Хичээл үзэх</a>
+          <a href="#tools" class="btn btn-outline">Тооцоолуур турших</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="cover-wrapper" id="cover-click-area" title="Зураг солих бол дарна уу">
+          <img
+            id="cover-img"
+            src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80"
+            alt="Математик Физик"
+          />
+          <span class="cover-hint">📷 Зураг солих</span>
+        </div>
+        <div class="teacher-info">
+          <div>
+            <small>Хөгжүүлсэн / Багш:</small>
+            <h4 id="author-name">Б. Тэмүүлэн (11-р анги)</h4>
+          </div>
+          <span class="status-pill">● Идэвхтэй</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Хичээлийн сан -->
+  <section id="courses" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>📚 6–12 Ангийн Хичээлийн Сан</h2>
+        <p>Анги болон хичээлийн төрлөөр шүүж, хичээл тус бүрийн томьёо, тестийг туршаарай.</p>
+      </div>
+
+      <!-- Шүүлтүүр -->
+      <div class="filters">
+        <div class="filter-group" id="subject-filters">
+          <button class="filter-btn active" data-subject="all">Бүгд</button>
+          <button class="filter-btn" data-subject="math">📐 Математик</button>
+          <button class="filter-btn" data-subject="physics">⚡ Физик</button>
+        </div>
+
+        <select id="grade-filter" class="grade-select">
+          <option value="all">Бүх анги (6–12)</option>
+          <option value="6">6-р анги</option>
+          <option value="7">7-р анги</option>
+          <option value="8">8-р анги</option>
+          <option value="9">9-р анги</option>
+          <option value="10">10-р анги</option>
+          <option value="11">11-р анги</option>
+          <option value="12">12-р анги (ЭЕШ)</option>
+        </select>
+      </div>
+
+      <!-- Хичээлийн картнууд -->
+      <div id="course-grid" class="course-grid"></div>
+    </div>
+  </section>
+
+  <!-- Интерактив Тооцоолуур -->
+  <section id="tools" class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2>🧮 Интерактив Математик & Физик Лаборатори</h2>
+        <p>Коэффициент болон утгуудыг өөрчилж бодит цаг дээр хариуг тооцоолно уу.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Квадрат тэгшитгэл -->
+        <div class="tool-card">
+          <h3>📐 Квадрат тэгшитгэл бодогч</h3>
+          <p class="formula-box">ax² + bx + c = 0</p>
+          <div class="input-row">
+            <label>a: <input type="number" id="coef-a" value="1" /></label>
+            <label>b: <input type="number" id="coef-b" value="-5" /></label>
+            <label>c: <input type="number" id="coef-c" value="6" /></label>
+          </div>
+          <button id="solve-quad-btn" class="btn btn-primary full-width">Бодох</button>
+          <div id="quad-result" class="result-box"></div>
+        </div>
+
+        <!-- Омын хууль -->
+        <div class="tool-card">
+          <h3>⚡ Физик: Омын хуулийн симулятор</h3>
+          <p class="formula-box">I = U / R  |  P = U × I</p>
+          <div class="slider-group">
+            <label>Хүчдэл (U): <strong id="volt-val">12</strong> В</label>
+            <input type="range" id="volt-slider" min="1" max="220" value="12" />
+          </div>
+          <div class="slider-group">
+            <label>Эсэргүүцэл (R): <strong id="res-val">4</strong> Ом</label>
+            <input type="range" id="res-slider" min="1" max="100" value="4" />
+          </div>
+          <div id="ohm-result" class="result-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бүртгэл / Санал хүсэлт -->
+  <section id="register" class="section">
+    <div class="container register-box">
+      <div>
+        <h2>🎯 Хичээлд бүртгүүлэх</h2>
+        <p>Өөрийн анги болон сонирхож буй хичээлээ сонгон бүртгүүлээрэй.</p>
+      </div>
+      <form id="enroll-form" class="enroll-form">
+        <input type="text" id="student-name" placeholder="Сурагчийн нэр" required />
+        <select id="student-grade" required>
+          <option value="">Анги сонгох...</option>
+          <option value="6-8">6–8-р анги (Дунд)</option>
+          <option value="9-10">9–10-р анги (Ахлах)</option>
+          <option value="11-12">11–12-р анги (ЭЕШ)</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Бүртгүүлэх</button>
+      </form>
+      <p id="form-msg" class="form-msg"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 <span id="footer-site-name">QuantumEdu</span> — 6–12 ангийн Математик & Физикийн онлайн сургалт.</p>
+    </div>
+  </footer>
+
+  <!-- Хичээл үзэх Modal -->
+  <div id="lesson-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="close-lesson-modal">✕</button>
+      <span id="modal-badge" class="tag"></span>
+      <h2 id="modal-title"></h2>
+      <div class="video-placeholder">
+        <div class="play-circle">▶</div>
+        <p id="modal-video-text">Видео хичээл тоглуулж байна...</p>
+      </div>
+      <div class="modal-section">
+        <h4>📌 Цээжлэх гол томьёо:</h4>
+        <div id="modal-formula" class="formula-box"></div>
+      </div>
+      <div class="modal-section">
+        <h4>📝 Мини шалгах тест:</h4>
+        <p id="modal-question"></p>
+        <div id="modal-options" class="quiz-options"></div>
+        <p id="modal-quiz-feedback" class="quiz-feedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Нүүр засах Modal -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="close-edit-modal">✕</button>
+      <h2>✏️ Вэбсайтын нүүр тохиргоо</h2>
+      <form id="edit-form" class="edit-form">
+        <label>Вэбсайтын нэр:
+          <input type="text" id="input-site-name" value="QuantumEdu" />
+        </label>
+        <label>Сурагч / Багшийн нэр:
+          <input type="text" id="input-author-name" value="Б. Тэмүүлэн (11-р анги)" />
+        </label>
+        <label>Нүүр гарчиг:
+          <input type="text" id="input-heading" value="Шинжлэх ухааныг ойлгомжтой, интерактив аргаар сурцгаая" />
+        </label>
+        <label>Нүүр зураг оруулах (Компьютероос):
+          <input type="file" id="input-cover-file" accept="image/*" />
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Хадгалах</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
